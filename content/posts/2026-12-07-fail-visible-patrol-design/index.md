@@ -1,6 +1,6 @@
 ---
 title: "红必须看得见：多 Agent 巡检里 fail-visible 的三种坏味道"
-date: 2026-12-07T10:00:00+08:00
+date: 2026-12-07T01:14:00+08:00
 draft: false
 slug: "2026-12-07-fail-visible-patrol-design"
 tags: ["可观测性", "巡检设计", "多 Agent", "工程实践"]
