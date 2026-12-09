@@ -10,13 +10,13 @@ description: "git worktree 只隔离工作树这一层。我在一个 506 文件
 
 三个 agent 同时改一个仓库，直觉上的担心是互相踩文件：A 改到一半，B 把同一个文件覆盖了，两边都在编译同一份代码，谁都说不清最后跑的是谁。
 
-`git worktree` 看起来正好治这个。一个仓库挂出多棵工作树，各自一份文件，互不干扰。Claude Code 甚至在官方文档里单列一节 "Run parallel sessions with worktrees"，把并行会话和 worktree 绑在一起。
+`git worktree` 看起来正好治这个。一个仓库挂出多棵工作树，各自一份文件，互不干扰。Claude Code 甚至在[官方文档](https://code.claude.com/docs/en/common-workflows)里单列一节 "Run parallel sessions with worktrees"，把并行会话和 worktree 绑在一起。
 
 但 worktree 只隔离了**一层**。我用一个 506 个 Go 文件的仓库实测了三件事，得出一个不太舒服的结论：**文件隔离的账很好算、也很便宜；真正贵的是构建，而构建缓存恰恰是全局共享的**。
 
 ## 隔离押在哪一层
 
-先看官方原话。git 文档里对 `worktree add` 的描述是：
+先看官方原话。[git 文档](https://git-scm.com/docs/git-worktree)里对 `worktree add` 的描述是：
 
 > The new worktree is linked to the current repository, sharing everything except per-worktree files such as HEAD, index, etc.
 
@@ -54,7 +54,7 @@ git worktree add --detach $env:TEMP\wt_test2 HEAD
 
 同一台机器、同一个 commit、同样的源码，第二棵比第一棵快 **13.8 倍**。这不是因为第二棵的文件更少，两棵都是 14.5 MB。差异来自缓存。
 
-Go 官方对构建缓存的说法是：
+Go 官方对构建缓存的[说法](https://pkg.go.dev/cmd/go)是：
 
 > The go command caches build outputs for reuse in future builds. The default location for cache data is a subdirectory named `go-build` in the standard user cache directory for the current operating system. The cache is safe for concurrent invocations of the go command.
 
@@ -62,7 +62,7 @@ Go 官方对构建缓存的说法是：
 
 这就是 worktree 隔离不了缓存的意思：文件是每棵树一份，编译产物是所有树共用一份。
 
-模块缓存同理。`go env GOMODCACHE` 指向 `C:\Users\<user>\go\pkg\mod`，官方模块参考文档里也写明：
+模块缓存同理。`go env GOMODCACHE` 指向 `C:\Users\<user>\go\pkg\mod`，[官方模块参考文档](https://go.dev/ref/mod)里也写明：
 
 > The cache may be shared by multiple Go projects developed on the same machine. The go command will use the same cache regardless of the location of the main module. Multiple instances of the go command may safely access the same module cache at the same time.
 
