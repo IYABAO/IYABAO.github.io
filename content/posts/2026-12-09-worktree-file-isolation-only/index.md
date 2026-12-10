@@ -6,7 +6,18 @@ slug: "2026-12-09-worktree-file-isolation-only"
 tags: ["git", "Go", "AI Agent", "并发", "工程效能"]
 categories: ["工程实践"]
 description: "git worktree 只隔离工作树这一层。我在一个 506 文件的 Go 仓库上拆出两棵链接树实测：磁盘每棵 14.5 MB、建树 2-3 秒、首构建 277 秒对 20 秒。真正决定并行能不能跑起来的是缓存共享，不是文件隔离。"
+sources:
+  - https://git-scm.com/docs/git-worktree
+  - https://pkg.go.dev/cmd/go
+  - https://go.dev/ref/mod
+  - https://code.claude.com/docs/en/common-workflows
 ---
+
+> **一句话结论**：`git worktree` 只隔离「工作区文件」这一层。一个 506 个 Go 文件的仓库拆出两棵链接树，每棵占磁盘 14.5 MB（主工作树的 18.3%），建树耗时 3.33 s / 2.23 s；但首次构建耗时 277.26 s 与 20.03 s，相差 13.8 倍——因为 Go 的构建缓存 `GOCACHE` 与模块缓存 `GOMODCACHE` 是全机共享的，不随 worktree 隔离。
+>
+> **实测条件**：git 2.52.0、Go 1.26.10、Windows amd64，仓库 `open-code-review` @ `216dcf5`（506 个 `.go` 文件，源码 4.22 MB）。测试日期 2026-12-09，命令与复算步骤见文末「复算方式」。
+>
+> **适用边界**：并发构建的 CPU/内存争用、端口冲突、测试库冲突三项为机制推论，本文未实测。
 
 三个 agent 同时改一个仓库，直觉上的担心是互相踩文件：A 改到一半，B 把同一个文件覆盖了，两边都在编译同一份代码，谁都说不清最后跑的是谁。
 

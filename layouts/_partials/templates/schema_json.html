@@ -16,6 +16,10 @@
       "urlTemplate": {{ $searchUrl | jsonify | safeJS }}
     },
     "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": {{ printf "%s#organization" site.Home.Permalink | jsonify | safeJS }}
   }
 }
 </script>
@@ -30,12 +34,39 @@
   "image": {{ "images/og-cover.jpg" | absURL | jsonify | safeJS }},
   "jobTitle": "资深后端架构师",
   "email": "mailto:iyabao@vip.qq.com",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "福清市绿林好汉网络科技有限公司",
+    "url": {{ site.Home.Permalink | jsonify | safeJS }}
+  },
+  "knowsAbout": [
+    "Go 微服务架构", "AI Agent 工程化", "检索增强生成（RAG）", "Model Context Protocol（MCP）",
+    "Kubernetes", "eBPF", "DevOps", "工程效能"
+  ],
   "sameAs": [
     {{- $socials := site.Params.SocialIcons }}
     {{- range $i, $s := $socials }}
     {{- if and (ne $s.name "rss") (ne $s.name "email") }}{{ if gt $i 0 }}, {{ end }}{{ $s.url | jsonify | safeJS }}{{ end }}
     {{- end }}
   ]
+}
+</script>
+{{- /* GEO 2026-12-10：站点背后的机构实体。个人博客的「权威」不能只靠一个 Person 名字，
+     机构主体 + 创始人关系可以让 AI 在判断来源时有一个可核查的组织锚点。 */ -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": {{ printf "%s#organization" site.Home.Permalink | jsonify | safeJS }},
+  "name": "福清市绿林好汉网络科技有限公司",
+  "alternateName": {{ site.Title | jsonify | safeJS }},
+  "url": {{ site.Home.Permalink | jsonify | safeJS }},
+  "founder": {
+    "@type": "Person",
+    "name": "林壮",
+    "url": {{ site.Home.Permalink | jsonify | safeJS }}
+  },
+  "foundingDate": "2017"
 }
 </script>
 {{- else if (or .IsPage .IsSection) }}
@@ -92,6 +123,22 @@
     {{ range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e | jsonify | safeJS }}{{ end }}
     {{- end }}
   ],
+  {{- /* GEO 2026-12-10：about 让模型知道这篇文章「讲的是哪些实体」，比纯 keywords 更易做主题归属 */ -}}
+  {{- $aboutList := slice -}}
+  {{- range (.Params.keywords | default .Params.tags) }}{{ $aboutList = $aboutList | append (dict "@type" "Thing" "name" .) }}{{ end }}
+  {{- with $aboutList }}
+  "about": {{ . | jsonify | safeJS }},
+  {{- end }}
+  {{- /* GEO：一手来源标注。frontmatter 写 sources: [url, url] 即输出 citation，给「可核查」一个机器可读锚点 */ -}}
+  {{- with .Params.sources }}
+  "citation": {{ . | jsonify | safeJS }},
+  {{- end }}
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": {{ printf "%s#blog" site.Home.Permalink | jsonify | safeJS }},
+    "name": {{ site.Title | jsonify | safeJS }},
+    "url": {{ site.Home.Permalink | jsonify | safeJS }}
+  },
   "articleBody": {{ .Content | safeJS | htmlUnescape | plainify | jsonify | safeJS }},
   "wordCount" : "{{ .WordCount }}",
   "inLanguage": {{ .Language.Lang | default "en-us" }},
@@ -113,7 +160,15 @@
   "author": {
     "@type": "Person",
     "name": {{ (site.Params.author | plainify) | jsonify | safeJS }},
-    "url": {{ site.Home.Permalink | jsonify | safeJS }}
+    "url": {{ site.Home.Permalink | jsonify | safeJS }},
+    "jobTitle": "资深后端架构师",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "福清市绿林好汉网络科技有限公司"
+    },
+    "sameAs": [
+      "https://github.com/IYABAO"
+    ]
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -122,6 +177,12 @@
   "publisher": {
     "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
     "name": {{ site.Title | jsonify | safeJS }},
+    "url": {{ site.Home.Permalink | jsonify | safeJS }},
+    "legalName": "福清市绿林好汉网络科技有限公司",
+    "founder": {
+      "@type": "Person",
+      "name": "林壮"
+    },
     "logo": {
       "@type": "ImageObject",
       "url": {{ "images/og-cover.jpg" | absURL | jsonify | safeJS }}

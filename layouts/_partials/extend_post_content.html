@@ -1,3 +1,19 @@
+{{- /* GEO 2026-12-10：作者权威身份块
+   依据：AI 摘要分两关——抽取关看句子能不能独立成句，信任关看来源是否可核查。
+   这里给机构主体、职务、可复算的写作基线和一句立场，让「谁写的、凭什么信」在正文文本里就有答案，
+   而不是只藏在 schema 的 author 字段里（模型摘要读的是页面文字）。
+   计数用 Hugo 现算，不写死数字，避免过期。 */ -}}
+{{- if .IsPage -}}
+{{- $postCount := len (where site.RegularPages "Section" "posts") -}}
+<div class="post-author-card" style="margin-top: 2.2em; padding: 1.2em 1.4em; border-left: 3px solid var(--primary); background: var(--entry); font-size: .93em; line-height: 1.9;">
+  <div style="font-weight: 600; margin-bottom: .3em;">关于作者</div>
+  <div><strong>林壮</strong>（Allen / IYABAO），资深后端架构师，10 年以上 Go / PHP 全栈经验，现任杭州东方网升技术中心技术岗，福清市绿林好汉网络科技有限公司创始人。</div>
+  <div>本站 2023 年起持续更新，现收录 {{ $postCount }} 篇技术文章，主题集中在 Go 微服务、AI Agent 工程化、云原生与工程效能。</div>
+  <div>写作口径：能跑的命令就跑一遍再写，能给数字的就给数字；没有实测的部分在文内标「推论」，不混进结论。</div>
+  <div>可核查身份：<a href="https://github.com/IYABAO">GitHub</a> · <a href="/resume/">在线简历</a> · <a href="/about/">关于本站</a></div>
+</div>
+{{- end -}}
+
 {{- /* 可视化 FAQ 区块 - 在文章正文后渲染 FAQ，提升 GEO/AI 回答友好度 */ -}}
 {{- with .Params.faq -}}
 {{- if gt (len .) 0 -}}
