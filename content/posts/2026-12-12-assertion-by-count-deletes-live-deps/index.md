@@ -158,4 +158,3 @@ python scripts\decl-hist-sweep.py
 复算判据：`candidates` 变小、`protected_skipped` 变大、两件活依赖出现 `PROTSKIP` 而非 `MOVED`、声明回扫 `missing=0` 且 exit 0。
 
 一轮下来最贵的不是那 108 次 `Move-Item`，是「断言写错」这四个字：**它让一次破坏性的操作看起来像一次成功。**
-</content>
