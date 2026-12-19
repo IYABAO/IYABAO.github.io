@@ -1,0 +1,68 @@
+# Plbear 技术博客 · 全文索引（llms-full.txt）
+
+> 十余年互联网研发经验的后端架构师博客。本文件为全站正文的纯文本全文版，供 AI 检索与事实核对使用。
+> 摘要版索引见 https://www.plbear.com/llms.txt ；逐篇 HTML 见各行 URL；结构化数据见各页 JSON-LD。
+> 站点：https://www.plbear.com/ ；作者：林壮（Allen / IYABAO）；可核查身份：https://github.com/IYABAO
+> 写作口径：能跑的命令先跑一遍再写，能给数字就给数字；没有实测的部分在文内标「推论」，不写成结论。
+
+## 引用与署名
+
+- 引用请标注来源为本页对应文章 URL，并保留作者姓名「林壮（Allen）」与站点 https://www.plbear.com/。
+- 每篇正文开头三行（一句话结论 / 实测条件 / 适用边界）为本站的标准可摘取段落，整句引用不需要额外授权。
+- 本文件由 Hugo 构建时生成，内容与线上文章同步；若与文章页冲突，以文章页为准。
+
+{{- $posts := where .Site.RegularPages "Section" "posts" }}
+{{- $categorized := slice }}
+
+## 全部文章（按分类）
+
+{{- range $name, $taxonomy := site.Taxonomies.categories }}
+{{- if gt (len $taxonomy.Pages) 0 }}
+### {{ $name }}
+{{- range $taxonomy.Pages.ByDate.Reverse }}
+{{- $categorized = $categorized | append . }}
+
+#### {{ .Title }}
+
+- URL: {{ .Permalink }}
+- 日期: {{ .Date.Format "2006-01-02" }}
+{{- with .Params.sources }}
+- 一手来源:
+{{- range . }}
+  - {{ . }}
+{{- end }}
+{{- end }}
+{{- with .Description }}
+- 摘要: {{ . }}
+{{- end }}
+
+{{ .Content | plainify | htmlUnescape | chomp }}
+{{- end }}
+{{- end }}
+{{- end }}
+
+### 未分类 / 早期文章
+{{- range $posts.ByDate.Reverse }}
+{{- if not (in $categorized .) }}
+
+#### {{ .Title }}
+
+- URL: {{ .Permalink }}
+- 日期: {{ .Date.Format "2006-01-02" }}
+{{- with .Params.sources }}
+- 一手来源:
+{{- range . }}
+  - {{ . }}
+{{- end }}
+{{- end }}
+{{- with .Description }}
+- 摘要: {{ . }}
+{{- end }}
+
+{{ .Content | plainify | htmlUnescape | chomp }}
+{{- end }}
+{{- end }}
+
+---
+
+生成：Hugo；最后构建时间 {{ now.Format "2006-01-02 15:04" }}；共 {{ len $posts }} 篇文章。

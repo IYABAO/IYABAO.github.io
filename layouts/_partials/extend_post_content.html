@@ -4,6 +4,21 @@
    而不是只藏在 schema 的 author 字段里（模型摘要读的是页面文字）。
    计数用 Hugo 现算，不写死数字，避免过期。 */ -}}
 {{- if .IsPage -}}
+{{- /* GEO 2026-12-19：一手来源可见清单。
+   机器读的是 schema 里的 citation，人读的是这段；同一份 frontmatter sources 两处消费，
+   让「文中的数字能指到哪一行」在页面上就能核对。 */ -}}
+{{- with .Params.sources }}
+{{- if gt (len .) 0 }}
+<div class="post-sources" style="margin-top: 2.2em; padding: 1.1em 1.4em; border: 1px dashed var(--border); border-radius: 8px; font-size: .9em; line-height: 1.9;">
+  <div style="font-weight: 600; margin-bottom: .4em;">一手来源（本文事实可逐条核对）</div>
+  <ol style="margin: 0; padding-left: 1.4em;">
+    {{- range . }}
+    <li style="margin: .2em 0; word-break: break-all;"><a href="{{ . }}" rel="noopener" target="_blank">{{ . }}</a></li>
+    {{- end }}
+  </ol>
+</div>
+{{- end }}
+{{- end }}
 {{- $postCount := len (where site.RegularPages "Section" "posts") -}}
 <div class="post-author-card" style="margin-top: 2.2em; padding: 1.2em 1.4em; border-left: 3px solid var(--primary); background: var(--entry); font-size: .93em; line-height: 1.9;">
   <div style="font-weight: 600; margin-bottom: .3em;">关于作者</div>

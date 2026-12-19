@@ -142,6 +142,11 @@
   "articleBody": {{ .Content | safeJS | htmlUnescape | plainify | jsonify | safeJS }},
   "wordCount" : "{{ .WordCount }}",
   "inLanguage": {{ .Language.Lang | default "en-us" }},
+  {{- /* GEO 2026-12-19：告诉 AI 哪两段最值得整句摘取（标题 + 首段） */}}
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": ["h1", "article p:first-of-type"]
+  },
   {{ if .Params.cover.image -}}
   "image":
     {{- if (ne .Params.cover.relative true) -}}
@@ -190,6 +195,59 @@
   }
 }
 </script>
+
+{{- /* GEO 2026-12-19：问答型内容输出 FAQPage。
+   frontmatter 写 faq: [{question: "…", answer: "…"}] 即输出标准问答结构；
+   页面可见 FAQ 区块由 extend_post_content.html 渲染（同一份数据两处消费）。 */ -}}
+{{- with .Params.faq }}
+{{- if gt (len .) 0 }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {{- range $i, $f := . }}{{ if $i }},{{ end }}
+    {
+      "@type": "Question",
+      "name": {{ $f.question | plainify | jsonify | safeJS }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ $f.answer | plainify | jsonify | safeJS }}
+      }
+    }
+    {{- end }}
+  ]
+}
+</script>
+{{- end }}
+{{- end }}
+
+{{- /* GEO 2026-12-19：步骤型内容（截图、关免密、远程协助）输出 HowTo。
+   frontmatter 写 howto: [{name: "…", text: "…"}]，name 为步骤名，text 为动作说明。 */ -}}
+{{- with .Params.howto }}
+{{- if gt (len .) 0 }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": {{ $.Title | plainify | jsonify | safeJS }},
+  {{- with $.Description }}
+  "description": {{ . | plainify | jsonify | safeJS }},
+  {{- end }}
+  "step": [
+    {{- range $i, $s := . }}{{ if $i }},{{ end }}
+    {
+      "@type": "HowToStep",
+      "position": {{ add $i 1 }},
+      "name": {{ $s.name | plainify | jsonify | safeJS }},
+      "text": {{ $s.text | plainify | jsonify | safeJS }}
+    }
+    {{- end }}
+  ]
+}
+</script>
+{{- end }}
+{{- end }}
 {{- end }}{{/* .IsPage end */}}
 
 {{- end -}}

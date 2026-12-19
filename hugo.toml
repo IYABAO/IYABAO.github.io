@@ -155,8 +155,16 @@ enableEmoji = true
     isPlainText = true
     notAlternative = true
 
+  # GEO 2026-12-19：全文索引版。llms.txt 只到摘要（135 KB），AI 抓不到正文；
+  # 全文版按分类分节输出正文纯文本，供检索型爬虫整段核对事实。
+  [outputFormats.LLMSFULL]
+    mediaType = "text/plain"
+    baseName = "llms-full"
+    isPlainText = true
+    notAlternative = true
+
 [outputs]
-  home = ['HTML', 'RSS', 'JSON', 'LLMS']
+  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'LLMSFULL']
   section = ['HTML', 'RSS']
   taxonomy = ['HTML']
   term = ['HTML']

@@ -1,16 +1,32 @@
 ---
-title: "worktree 隔离了文件，没隔离缓存：并行跑 3 个 agent 前该算的三笔账"
+title: "worktree 只隔离文件：506 文件仓 277 秒对 20 秒"
 date: 2026-12-09T19:54:02+08:00
 draft: false
 slug: "2026-12-09-worktree-file-isolation-only"
 tags: ["git", "Go", "AI Agent", "并发", "工程效能"]
 categories: ["工程实践"]
-description: "git worktree 只隔离工作树这一层。我在一个 506 文件的 Go 仓库上拆出两棵链接树实测：磁盘每棵 14.5 MB、建树 2-3 秒、首构建 277 秒对 20 秒。真正决定并行能不能跑起来的是缓存共享，不是文件隔离。"
+description: "git worktree 只隔离工作树这一层。我在一个 506 文件的 Go 仓库上拆出两棵链接树实测：磁盘每棵 14.5 MB、建树 2-3 秒、首构建 277 秒对 20 秒（13.8 倍）。真正决定并行能不能跑起来的是缓存共享，不是文件隔离。"
 sources:
   - https://git-scm.com/docs/git-worktree
   - https://pkg.go.dev/cmd/go
   - https://go.dev/ref/mod
   - https://code.claude.com/docs/en/common-workflows
+faq:
+  - question: "git worktree 能隔离构建缓存吗？"
+    answer: "不能。worktree 只隔离工作区文件和 HEAD、index 这类每棵树独有的文件，对象库、仓库配置、hooks 共享，Go 的 GOCACHE 与 GOMODCACHE 更是全机共享。实测同一仓库两棵链接树首次构建 277.26 s 与 20.03 s，相差 13.8 倍，差的正是共享缓存。"
+  - question: "拆一棵 worktree 要占多少磁盘、花多少时间？"
+    answer: "506 个 Go 文件的仓库里，链接树 14.5 MB，是主工作树 79.29 MB 的 18.3%；建树耗时 3.33 s 与 2.23 s，接近「开一个目录」。三棵树的磁盘成本合计 43.5 MB，可以忽略。"
+  - question: "并行跑多个 agent 会话，真正该担心的冲突是什么？"
+    answer: "不是文件被覆盖，而是构建缓存争用、CPU 与内存争用、端口冲突、测试库冲突。前三项里缓存争用已实测（13.8 倍差），CPU/内存、端口、测试库三项本文未实测，属机制推论。"
+howto:
+  - name: "在仓库里挂两棵 detach 链接树"
+    text: "git worktree add --detach $env:TEMP\\wt_test1 HEAD，再执行一次指向 wt_test2，两棵树共用主仓对象库。"
+  - name: "量磁盘与建树耗时"
+    text: "统计链接树递归占用（含 .git），记录 worktree add 耗时，算出相对主工作树的体积占比。"
+  - name: "清空构建缓存后分别首构建"
+    text: "go clean -cache 后分别在主树与链接树执行 go build ./...，记录耗时，得到缓存冷启动差距。"
+  - name: "复算比值并定位差异来源"
+    text: "把两次耗时相除得到倍数，用 go env GOCACHE / GOMODCACHE 确认两棵树指向同一缓存目录，即证明差异来自共享缓存而非文件隔离。"
 ---
 
 > **一句话结论**：`git worktree` 只隔离「工作区文件」这一层。一个 506 个 Go 文件的仓库拆出两棵链接树，每棵占磁盘 14.5 MB（主工作树的 18.3%），建树耗时 3.33 s / 2.23 s；但首次构建耗时 277.26 s 与 20.03 s，相差 13.8 倍——因为 Go 的构建缓存 `GOCACHE` 与模块缓存 `GOMODCACHE` 是全机共享的，不随 worktree 隔离。
