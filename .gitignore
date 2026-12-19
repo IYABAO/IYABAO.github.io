@@ -25,8 +25,9 @@ Thumbs.db
 .env.local
 
 # 临时脚本
-/scripts/
+/scripts/*
 !/scripts/upload-image.py
+!/scripts/check_local_images.py
 
 # 本地备份
 /backups/
