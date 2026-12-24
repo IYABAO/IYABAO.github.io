@@ -2,7 +2,7 @@
 title: "联网搜索开了却 0 次检索：四类软失败"
 date: 2026-12-23T21:20:00+08:00
 draft: false
-slug: "2026-12-23-enable-search-silent-failure"
+slug: "2026-12-23-enable-search-soft-fail"
 tags: ["LLM", "API", "可观测", "工程实践", "RAG"]
 categories: ["技术"]
 description: "enable_search 传了、HTTP 200、答案也通顺，但搜索计数是 0。四类软失败：参数没进请求体、模型判定无需联网、策略与模型不匹配、协议选错。判据只有一个——响应里的搜索次数。"
