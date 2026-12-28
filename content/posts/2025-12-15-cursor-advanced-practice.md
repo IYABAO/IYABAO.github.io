@@ -36,7 +36,7 @@ Cursor 基于 VS Code fork，核心 AI 功能：
 # .cursorrules
 
 ## 项目概述
-这是最佳东方招聘平台的后端微服务，用 Go + Gin + GORM 开发，部署在 K8s 上。
+这是招聘平台的后端微服务，用 Go + Gin + GORM 开发，部署在 K8s 上。
 
 ## 技术栈
 - 语言：Go 1.22

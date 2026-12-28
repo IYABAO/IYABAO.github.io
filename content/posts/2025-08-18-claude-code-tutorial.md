@@ -337,7 +337,7 @@ Claude 会调用 GitHub MCP 工具获取 PR 列表，筛选未处理的，然后
 # CLAUDE.md
 
 ## 项目概述
-这是最佳东方招聘平台的后端微服务，用 Go + Gin + GORM 开发，部署在 K8s 上。
+这是招聘平台的后端微服务，用 Go + Gin + GORM 开发，部署在 K8s 上。
 
 ## 技术栈
 - 语言：Go 1.22

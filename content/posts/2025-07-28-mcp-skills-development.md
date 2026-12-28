@@ -83,7 +83,7 @@ from config import settings
 mcp = FastMCP(
     name="招聘平台 Skills",
     instructions="""
-    这是最佳东方招聘平台的 MCP Skills 服务。
+    这是招聘平台的 MCP Skills 服务。
     提供简历搜索、职位管理、人才匹配、面试评估等招聘领域能力。
     使用前需要有效的 API Key，每个企业只能访问自己的数据。
     """,

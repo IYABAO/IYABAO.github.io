@@ -148,9 +148,9 @@ HNSW 的问题是要把向量全量放进内存。1536 维、float32，一条向
 
 ## 九、这一课对我最狠的一句
 
-我们公司不是没牌。
+我们这边不是没牌。
 
-`veryeast-go` 里已经有 `internal/pkg/elasticsearch` 包，`ve_search` 仓也在，Python 那边跑着 FAISS 和 LangChain。论基础设施，该有的都有了。
+`jobsvc-go` 里已经有 `internal/pkg/elasticsearch` 包，`search-svc` 仓也在，Python 那边跑着 FAISS 和 LangChain。论基础设施，该有的都有了。
 
 缺的是**把 ES 当语义层用，而不是当筛选器用**。
 
