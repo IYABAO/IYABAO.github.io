@@ -35,7 +35,7 @@ tags: ["程序员", "资源", "Awesome", "效率"]
 - [Reddit知识汇总](#everything-in-one-place)
 - [Youtube频道](#youtube-channels)
 - [好文章](#good-articles)
-- [bash和shell脚本](bash-and-shell-scripting)
+- [bash和shell脚本](#bash和shell脚本)
 - [播客](#podcasts)
 - [构建一个简单的编译器/解释器](#building-a-simple-compilerinterpreter)
 - [欣赏他人的代码](#watch-others-code)
@@ -234,7 +234,7 @@ tags: ["程序员", "资源", "Awesome", "效率"]
 - [你的问题是什么?](https://www.reddit.com/r/cscareerquestions/comments/209rkq/what_are_your_goto_questions_for_the_do_you_have/)
 - [为何你会赚钱少 • /r/cscareerquestions](https://www.reddit.com/r/cscareerquestions/comments/1b8wa3/why_you_make_less_money/)
 - [wu :: riddles(hard)](https://www.ocf.berkeley.edu/~wwu/riddles/hard.shtml)  : 逻辑题
-- [夏季实习：最终篇](eulercoder.me/blog/career/Summer-Internship-the-ultimate-guide)
+- [夏季实习：最终篇](https://web.archive.org/web/20230608042027/http://eulercoder.me/blog/career/Summer-Internship-the-ultimate-guide)
 - [求职面试问题和最好的答案](http://jobsearch.about.com/od/interviewquestionsanswers/a/interviewquest.htm)
 - [Java面试问题与答案](http://adnjavainterview.blogspot.in)
 - [编程语言概念 课堂笔记](http://www.cmi.ac.in/~madhavan/courses/pl2006/lecturenotes/lecture-notes/lecture-notes.html)  : 面向对象概念和编程语言概念
@@ -611,12 +611,12 @@ tags: ["程序员", "资源", "Awesome", "效率"]
 ## 开源网站
 
 - [Open Hatch](https://openhatch.org) : OpenHatch是一个非营利组织，致力于将潜在的免费软件贡献者与社区，工具和教育相匹配
-- [Source Forge](sourceforge.net) : SourceForge主持着近28万个项目（最后一次）。它每天提供超过200万次下载，并包含各种类别的应用程序和工具
-- [Google Code](code.google.com/projecthosting) : Google使用Subversion或Mercurial版本控制系统为开源项目提供免费托管服务。它提供2GB的存储，集成的代码审查工具，维基和问题跟踪。 Google Code网站还提供了Google许多公开API和其他开发人员工具的链接。
-- [Launch Pad](launchpad.net) :由Canonical、LaunchPad维护，特别针对在Ubuntu上运行的项目。它为超过21,000个使用Bazaar版本控制系统的项目提供托管
-- [Google Open Source](opensource.google.com) : Google开源
-- [Red Hat Developer](developer.redhat.com) : 全球领先的开源解决方案提供商
-- [Open Source](opensource.com) : 开源
+- [Source Forge](https://sourceforge.net) : SourceForge主持着近28万个项目（最后一次）。它每天提供超过200万次下载，并包含各种类别的应用程序和工具
+- [Google Code](https://code.google.com/projecthosting) : Google使用Subversion或Mercurial版本控制系统为开源项目提供免费托管服务。它提供2GB的存储，集成的代码审查工具，维基和问题跟踪。 Google Code网站还提供了Google许多公开API和其他开发人员工具的链接。
+- [Launch Pad](https://launchpad.net) :由Canonical、LaunchPad维护，特别针对在Ubuntu上运行的项目。它为超过21,000个使用Bazaar版本控制系统的项目提供托管
+- [Google Open Source](https://opensource.google.com) : Google开源
+- [Red Hat Developer](https://developers.redhat.com) : 全球领先的开源解决方案提供商
+- [Open Source](https://opensource.com) : 开源
 - [Google Summer of Code](https://summerofcode.withgoogle.com) : Google Summer of Code是一项全球性计划，致力于将更多的学生开发人员引入开源软件开发。学生在休学期间，用户3个月与一个开源组织合作完成的编程项目
 - [Open Source Web Design](http://www.oswd.org) : 开源网页设计是一个共享符合标准的免费网页设计模板的平台。我们通过良好的设计给网络发布商一个通知
 - [Mozilla Winter of Security](https://wiki.mozilla.org/Security/Automation/Winter_Of_Security_2016) : 安全冬季（MWOS）是由Mozilla安全小组组织的一个计划：让学生参与安全项目，学生必须执行一个学期项目作为大学课程的一部分，可以选择其中一个MWOS项目

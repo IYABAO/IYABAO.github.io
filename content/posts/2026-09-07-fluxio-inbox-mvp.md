@@ -33,7 +33,7 @@ cover:
 
 我的设计原则很简单：**Fluxio 是本地应用、无后端，所以收件服务也应该是本地的一个极简 HTTP 服务**——`dart:io` 自带 `HttpServer`，零第三方依赖。手机端和企业微信放 P2/P3（局域网投递页、企微官方 API），先把电脑端三个入口做透。
 
-![收件箱整体架构](images/posts/fluxio-inbox/01-arch.svg)
+![收件箱整体架构](/images/posts/fluxio-inbox/01-arch.svg)
 
 ## 二、核心：本地收件服务（dart:io 零依赖）
 

@@ -285,59 +285,59 @@ Elasticsearch supports a number of different data types for the fields in a docu
 
 - string
 
-  [`text`](text.html), [`keyword`](keyword.html) and [`wildcard`](wildcard.html)
-- [Numeric](number.html)
+  [`text`](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/text.html), [`keyword`](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/keyword.html) and [`wildcard`](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/wildcard.html)
+- [Numeric](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/number.html)
 
   `long`, `integer`, `short`, `byte`, `double`, `float`, `half_float`, `scaled_float`
-- [Date](date.html)
+- [Date](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/date.html)
 
   `date`
-- [Date nanoseconds](date_nanos.html)
+- [Date nanoseconds](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/date_nanos.html)
 
   `date_nanos`
-- [Boolean](boolean.html)
+- [Boolean](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/boolean.html)
 
   `boolean`
-- [Binary](binary.html)
+- [Binary](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/binary.html)
 
   `binary`
-- [Range](range.html)
+- [Range](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/range.html)
 
   `integer_range`, `float_range`, `long_range`, `double_range`, `date_range`, `ip_range`
 
 ### Complex data types
 
-- [Object](object.html)
+- [Object](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/object.html)
 
   `object` for single JSON objects
-- [Nested](nested.html)
+- [Nested](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/nested.html)
 
   `nested` for arrays of JSON objects
 
 ### Spatial data types
 
-- [Geo-point](geo-point.html)
+- [Geo-point](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/geo-point.html)
 
   `geo_point` for lat/lon points
-- [Geo-shape](geo-shape.html)
+- [Geo-shape](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/geo-shape.html)
 
   `geo_shape` for complex shapes like polygons
-- [Point](point.html)
+- [Point](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/point.html)
 
   `point` for arbitrary cartesian points.
-- [Shape](shape.html)
+- [Shape](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/shape.html)
 
   `shape` for arbitrary cartesian geometries.
 
 ### Specialised data types
 
-- [IP](ip.html)
+- [IP](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/ip.html)
 
   `ip` for IPv4 and IPv6 addresses
-- [Completion data type](search-suggesters.html#completion-suggester)
+- [Completion data type](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/search-suggesters.html#completion-suggester)
 
   `completion` to provide auto-complete suggestions
-- [Token count](token-count.html)
+- [Token count](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/token-count.html)
 
   `token_count` to count the number of tokens in a string
 - [`mapper-murmur3`](https://www.elastic.co/guide/en/elasticsearch/plugins/7.9/mapper-murmur3.html)
@@ -346,49 +346,49 @@ Elasticsearch supports a number of different data types for the fields in a docu
 - [`mapper-annotated-text`](https://www.elastic.co/guide/en/elasticsearch/plugins/7.9/mapper-annotated-text.html)
 
   `annotated-text` to index text containing special markup (typically used for identifying named entities)
-- [Percolator](percolator.html)
+- [Percolator](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/percolator.html)
 
   Accepts queries from the query-dsl
-- [Join](parent-join.html)
+- [Join](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/parent-join.html)
 
   Defines parent/child relation for documents within the same index
-- [Rank feature](rank-feature.html)
+- [Rank feature](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/rank-feature.html)
 
   Record numeric feature to boost hits at query time.
-- [Rank features](rank-features.html)
+- [Rank features](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/rank-features.html)
 
   Record numeric features to boost hits at query time.
-- [Dense vector](dense-vector.html)
+- [Dense vector](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/dense-vector.html)
 
   Record dense vectors of float values.
-- [Sparse vector](sparse-vector.html)
+- [Sparse vector](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/sparse-vector.html)
 
   Record sparse vectors of float values.
-- [Search-as-you-type](search-as-you-type.html)
+- [Search-as-you-type](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/search-as-you-type.html)
 
   A text-like field optimized for queries to implement as-you-type completion
-- [Alias](alias.html)
+- [Alias](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/alias.html)
 
   Defines an alias to an existing field.
-- [Flattened](flattened.html)
+- [Flattened](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/flattened.html)
 
   Allows an entire JSON object to be indexed as a single field.
-- [Histogram](histogram.html)
+- [Histogram](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/histogram.html)
 
   `histogram` for pre-aggregated numerical values for percentiles aggregations.
-- [Constant keyword](constant-keyword.html)
+- [Constant keyword](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/constant-keyword.html)
 
   Specialization of `keyword` for the case when all documents have the same value.
 
 ### Arrays
 
-In Elasticsearch, arrays do not require a dedicated field data type. Any field can contain zero or more values by default, however, all values in the array must be of the same data type. See [Arrays](array.html).
+In Elasticsearch, arrays do not require a dedicated field data type. Any field can contain zero or more values by default, however, all values in the array must be of the same data type. See [Arrays](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/array.html).
 
 ### Multi-fields
 
-It is often useful to index the same field in different ways for different purposes. For instance, a `string` field could be mapped as a `text` field for full-text search, and as a `keyword` field for sorting or aggregations. Alternatively, you could index a text field with the [`standard` analyzer](analysis-standard-analyzer.html), the [`english`](analysis-lang-analyzer.html#english-analyzer) analyzer, and the [`french` analyzer](analysis-lang-analyzer.html#french-analyzer).
+It is often useful to index the same field in different ways for different purposes. For instance, a `string` field could be mapped as a `text` field for full-text search, and as a `keyword` field for sorting or aggregations. Alternatively, you could index a text field with the [`standard` analyzer](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/analysis-standard-analyzer.html), the [`english`](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/analysis-lang-analyzer.html#english-analyzer) analyzer, and the [`french` analyzer](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/analysis-lang-analyzer.html#french-analyzer).
 
-This is the purpose of *multi-fields*. Most data types support multi-fields via the [`fields`](multi-fields.html)parameter.
+This is the purpose of *multi-fields*. Most data types support multi-fields via the [`fields`](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/multi-fields.html)parameter.
 
 "dynamic" : "true" | "false" | "strict"
 

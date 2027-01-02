@@ -94,6 +94,22 @@ python scripts/upload-image.py C:/Users/xxx/Pictures/screenshot.png 架构图
 - 图片放在 `static/images/` 目录，命名格式：`日期-序号-名称.扩展名`
 - 单文件建议 ≤25MB
 
+## 发布前校验
+
+提交前在仓库根目录依次运行（Windows PowerShell）：
+
+```powershell
+hugo --gc --minify
+python scripts/check_site_links.py
+python scripts/check_local_images.py
+python scripts/test_check_site_links.py
+```
+
+- `check_site_links.py` 扫描构建产物 `public/` 中全部 HTML 的 `href`/`src`/`srcset` 与 `og:image` 引用，按 Hugo 美化 URL 规则解析站内目标，发现缺失链接或资源时退出码 1；只查站内、不发网络请求，外链可达性需另行巡检。
+- `check_local_images.py` 检查 Markdown 引用的本地图片是否存在于 `static/images/`。
+- `test_check_site_links.py` 是链接检查器自身的单元测试（临时目录夹具，无需先构建）。
+- 任一检查非零退出都不应推送。
+
 ## 主题选择
 
 推荐技术博客主题：
@@ -119,7 +135,7 @@ git submodule add https://github.com/adityatelange/hugo-PaperMod themes/PaperMod
 
 ## 部署
 
-发布推送到 Gitee `main`：`git push gitee main`（国内直连，不加代理）。ESA 检测到仓库 `main` 变更后自动构建部署。
+发布推送到 Gitee `main`：`git push origin main`（`origin` 即 Gitee 远端，国内直连，不加代理）。ESA 检测到仓库 `main` 变更后自动构建部署。
 
 ESA 构建配置：
 - 安装命令：`npm install`

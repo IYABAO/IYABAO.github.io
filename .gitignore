@@ -28,6 +28,8 @@ Thumbs.db
 /scripts/*
 !/scripts/upload-image.py
 !/scripts/check_local_images.py
+!/scripts/check_site_links.py
+!/scripts/test_check_site_links.py
 
 # 本地备份
 /backups/
